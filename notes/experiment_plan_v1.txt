@@ -1,0 +1,50 @@
+Title: Experiment Plan — Bias–Variance Tradeoff Reproduction (MNIST)
+
+Paper: A Modern Take on the Bias–Variance Tradeoff in Neural Networks (Neal et al., 2018)
+
+Goal:
+Reproduce the core empirical trend: how increasing model width affects
+generalization on MNIST using a simple MLP (train vs test performance).
+
+Dataset:
+- MNIST (full training set + standard test set)
+
+Model:
+- 1 hidden-layer MLP
+- Input dim: 784 (28x28 flattened)
+- Hidden layer width: variable
+- Output dim: 10
+- Activation: ReLU
+- No regularization (no weight decay, dropout, or data augmentation)
+
+Independent variable:
+- Hidden layer width (capacity)
+- Widths to test: 16, 32, 64, 128, 256
+
+Training setup:
+- Optimizer: SGD with momentum
+- Momentum: 0.9
+- Learning rate: 0.01 (initial)
+- Batch size: 128
+- Loss: CrossEntropyLoss
+- Epochs: 30 (increase to 50 later if needed)
+
+Randomness / replicates:
+- Run each width with multiple random seeds
+- Seeds: 3 (0, 1, 2). Increase to 5 if time allows.
+
+Metrics to record:
+- Train accuracy and loss
+- Test accuracy and loss
+- Mean and standard deviation across seeds
+
+Plots / deliverables:
+- Plot 1: Test error vs width (mean ± std across seeds)
+- Plot 2: Train error vs width (mean ± std across seeds)
+- Optional: Generalization gap vs width
+
+Scope limits:
+The paper includes multiple datasets (SVHN, CIFAR10, small MNIST, regression)
+and computes bias/variance estimates using bootstrap replicates and many seeds.
+Due to compute/time limits, I will reproduce the main width trend on MNIST
+and report mean±std across seeds as a lightweight approximation.
